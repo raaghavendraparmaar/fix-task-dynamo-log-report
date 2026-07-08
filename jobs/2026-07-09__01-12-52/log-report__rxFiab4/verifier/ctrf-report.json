@@ -1,0 +1,86 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 6,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1783539779.932844,
+            "stop": 1783539779.9720187
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists",
+                "status": "passed",
+                "duration": 0.0006615180000153487,
+                "start": 1783539779.946551,
+                "stop": 1783539779.9488425,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_report_nonempty",
+                "status": "passed",
+                "duration": 0.0003513649999149493,
+                "start": 1783539779.9490821,
+                "stop": 1783539779.9501507,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_is_valid_json",
+                "status": "passed",
+                "duration": 0.0003923819995179656,
+                "start": 1783539779.9502904,
+                "stop": 1783539779.951411,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_required_keys_present",
+                "status": "passed",
+                "duration": 0.0004613560004145256,
+                "start": 1783539779.9515417,
+                "stop": 1783539779.9528923,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005553349992624135,
+                "start": 1783539779.953024,
+                "stop": 1783539779.9672217,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_correct():\n        \"\"\"instruction.md step 2: 'total_requests: the total number of\n        requests in the log.'\"\"\"\n        report = json.loads(REPORT_PATH.read_text())\n        _, paths = _parse_log()\n        expected = len(paths)\n>       assert report[\"total_requests\"] == expected, (\n            f\"expected total_requests={expected}, got {report['total_requests']}\"\n        )\nE       AssertionError: expected total_requests=6, got 7\nE       assert 7 == 6\n\n/tests/test_outputs.py:57: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_correct",
+                "status": "passed",
+                "duration": 0.0005608450010186061,
+                "start": 1783539779.9674647,
+                "stop": 1783539779.9689982,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_correct",
+                "status": "passed",
+                "duration": 0.000538563001100556,
+                "start": 1783539779.9691362,
+                "stop": 1783539779.9709349,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

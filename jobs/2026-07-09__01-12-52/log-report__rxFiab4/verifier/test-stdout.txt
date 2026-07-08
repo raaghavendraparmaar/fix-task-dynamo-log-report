@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.13, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 7 items
+
+../tests/test_outputs.py ....F..                                         [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_total_requests_correct __________________________
+
+    def test_total_requests_correct():
+        """instruction.md step 2: 'total_requests: the total number of
+        requests in the log.'"""
+        report = json.loads(REPORT_PATH.read_text())
+        _, paths = _parse_log()
+        expected = len(paths)
+>       assert report["total_requests"] == expected, (
+            f"expected total_requests={expected}, got {report['total_requests']}"
+        )
+E       AssertionError: expected total_requests=6, got 7
+E       assert 7 == 6
+
+/tests/test_outputs.py:57: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_exists
+PASSED ../tests/test_outputs.py::test_report_nonempty
+PASSED ../tests/test_outputs.py::test_output_is_valid_json
+PASSED ../tests/test_outputs.py::test_required_keys_present
+PASSED ../tests/test_outputs.py::test_unique_ips_correct
+PASSED ../tests/test_outputs.py::test_top_path_correct
+FAILED ../tests/test_outputs.py::test_total_requests_correct - AssertionError...
+========================= 1 failed, 6 passed in 0.05s ==========================
